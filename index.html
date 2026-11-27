@@ -1,0 +1,195 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Todo</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial;
+        background: linear-gradient(135deg, #213e41, #2d5c5f);
+      }
+
+      .card {
+        background: rgb(0, 0, 0);
+        padding: 20px;
+        border-radius: 12px;
+        width: 320px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      h3 {
+        text-align: center;
+        color: #fff;
+      }
+
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid rgb(110, 148, 133);
+      }
+
+      button {
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .add {
+        background: rgba(68, 78, 107, 0.7);
+        color: #fff;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+      }
+
+      li {
+        background: #f5f5f5;
+        margin: 8px 0;
+        padding: 10px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .todo-text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        cursor: pointer;
+        flex-grow: 1;
+      }
+
+      .todo-title {
+        font-weight: bold;
+        font-size: 16px;
+      }
+
+      .todo-desc {
+        font-size: 13px;
+        color: #666;
+        margin: 0;
+      }
+
+      .done .todo-title, .done .todo-desc {
+        text-decoration: line-through;
+        opacity: 0.5;
+      }
+
+      .inputs-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+
+      #description {
+        padding-top: 15px;
+        padding-bottom: 15px;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h3>Todo List</h3>
+
+      <div class="inputs-container">
+        <input id="title" placeholder="شو مهمتك لليوم" />
+        <br/>
+        <input id="description" placeholder="الوصف يا صديقي الوصف"/>
+        <br/>
+        <button class="add" onclick="add()">Add</button>
+      </div>
+
+      <ul id="list"></ul>
+    </div>
+
+    <script>
+      let todos = [];
+
+      const add = () => {
+        const title = document.getElementById("title").value;
+        
+        if (title.trim() === ""){
+          alert("!!معتبر الفراغ مهمه انت!!");
+          return;
+        }
+        
+        const description = document.getElementById("description").value;
+
+        todos.push({
+          title: title,
+          description: description,
+          status: false
+        });
+
+        document.getElementById("title").value = "";
+        document.getElementById("description").value = "";
+        
+        render();
+      };
+
+      const remove = (index) => {
+        todos.splice(index, 1);
+        render();
+      };
+
+      function toggleStatus(index) {
+        todos[index].status = !todos[index].status;
+        render();
+      }
+
+      function render() {
+        const list = document.getElementById("list");
+        list.innerHTML = "";
+
+        todos.forEach((todo, i) => {
+          const originalIndex = todos.indexOf(todo);
+
+          const li = document.createElement("li");
+          const textDiv = document.createElement("div"); 
+          const span = document.createElement("span");   
+          const p = document.createElement("p");         
+          const del = document.createElement("button");  
+
+          textDiv.className = "todo-text";
+          span.className = "todo-title";
+          p.className = "todo-desc";
+
+          span.textContent = todo.title;
+          p.textContent = todo.description;
+          del.textContent = "x";
+
+          del.onclick = () => remove(originalIndex);
+          textDiv.onclick = () => toggleStatus(originalIndex);
+
+          if (todo.status) li.classList.add("done");
+
+          textDiv.appendChild(span);
+          textDiv.appendChild(p);
+
+          li.appendChild(textDiv);
+          li.appendChild(del);
+
+          list.appendChild(li);
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>
